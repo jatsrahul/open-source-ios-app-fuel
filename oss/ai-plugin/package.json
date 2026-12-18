@@ -1,0 +1,10 @@
+{
+  "name": "@oss/ai",
+  "version": "0.0.0-stub",
+  "description": "Placeholder for the shared Open Source App Store AI plugin (OssAI). Replaced by the real Capacitor plugin at integration; same API (AI_CONTRACT.md section 3).",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": { ".": "./src/index.js" }
+}

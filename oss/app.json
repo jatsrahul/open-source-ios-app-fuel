@@ -1,0 +1,19 @@
+{
+  "name": "Fuel",
+  "slug": "fuel",
+  "bundleIdentifier": "io.github.jatsrahul.oss.fuel",
+  "urlScheme": "ossfuel",
+  "developerName": "Open Source App Store",
+  "subtitle": "Chat-first daily tracker. Your data stays on your iPhone.",
+  "description": "A free, chat-first daily tracker: food and macros, water, weight, sleep, workouts, supplements, cigarettes, caffeine and any tracker you start by chatting (\"start tracking steps from today\"). Say \"tea\" or \"2 rotis and dal\", or scan a packaged-food nutrition label; every change is shown first and can be undone. Fuel remembers your usual foods, works out daily calorie and protein targets, and shows colourful charts, streaks and a month calendar. Chat uses the free AI Engine app (Apple Intelligence or one small on-device model shared by every app in this store); quick commands and label scanning work without it. Everything is stored only on your iPhone: no account, no server, no tracking. Export JSON or CSV any time.\n\nSource code: https://github.com/jatsrahul/open-source-ios-app-fuel",
+  "category": "lifestyle",
+  "tintColor": "#2F6F3A",
+  "minOSVersion": "15.5",
+  "icon": "oss/icon/icon-1024.png",
+  "sourceRepo": "jatsrahul/open-source-ios-app-fuel",
+  "license": "MIT",
+  "privacy": {
+    "NSCameraUsageDescription": "Take a photo of a nutrition label so Fuel can read it on your iPhone.",
+    "NSPhotoLibraryUsageDescription": "Choose a photo of a nutrition label so Fuel can read it on your iPhone."
+  }
+}

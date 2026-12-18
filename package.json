@@ -1,0 +1,43 @@
+{
+  "name": "fuel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fuel: a free, chat-first daily tracker for food, water, sleep, workouts and anything else. Data stays on your iPhone.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "tools": "node scripts/export-tools.mjs",
+    "foods": "node scripts/build-foods.mjs",
+    "ios:patch": "node scripts/patch-ios.mjs",
+    "build:ios": "vite build && node scripts/patch-ios.mjs && cap sync ios",
+    "screenshots": "node scripts/screenshots.mjs",
+    "smoke": "node scripts/ui-smoke.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/camera": "^8.2.8",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3",
+    "@oss/ai": "file:oss/ai-plugin",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^7.3.8",
+    "vitest": "~4.0.18"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jatsrahul/open-source-ios-app-fuel"
+  }
+}
