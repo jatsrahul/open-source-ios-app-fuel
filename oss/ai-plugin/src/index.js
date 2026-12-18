@@ -1,24 +1,28 @@
-// Stub of the shared OssAI plugin (AI_CONTRACT.md section 3). JS only: every call reports that no
-// AI engine is available, so the app shows "Get AI Engine" and its offline quick commands.
-// The real Capacitor plugin (Apple Intelligence / llama.cpp, Apple Vision OCR) replaces this folder.
-const unavailable = () => Promise.reject(new Error('AI is not available in this build'))
+// @oss/ai — JS side of the OssAI Capacitor plugin (AI_CONTRACT.md §3).
+// On iOS the native plugin answers. In a browser (vite dev, vitest) this web fallback reports
+// that no AI is available, so apps show their normal "Get AI Engine" state.
+import { registerPlugin, WebPlugin } from '@capacitor/core'
 
-export const OssAI = {
-  status: async () => ({ available: false, engine: 'none', reason: 'AI plugin not installed', shared: false }),
-  generate: unavailable,
-  ocr: unavailable,
-  openEngine: async () => {
-    try { window.open('ossaiengine://', '_blank') } catch { /* not in a browser */ }
-  },
-  listInstalled: async () => ({ models: [] }),
-  download: unavailable,
-  cancelDownload: async () => {},
-  activate: unavailable,
-  remove: unavailable,
-  getPrefs: async () => ({ mode: 'auto' }),
-  setPrefs: async () => {},
-  deviceInfo: async () => ({ ramGB: 0, freeDiskGB: 0, iosVersion: '', model: '' }),
-  addListener: async () => ({ remove: async () => {} })
+const NO_AI = 'On-device AI runs only in the iPhone app.'
+
+export class OssAIWeb extends WebPlugin {
+  async status() {
+    return { available: false, engine: 'none', appleState: 'unsupportedOS', reason: NO_AI, shared: false }
+  }
+  async generate() { throw this.unavailable(NO_AI) }
+  async ocr() { throw this.unavailable(NO_AI) }
+  async openEngine() {
+    if (typeof window !== 'undefined') window.open('https://jatsrahul.github.io/open-source-app-store/', '_blank')
+  }
+  async listInstalled() { return { models: [] } }
+  async download() { throw this.unavailable(NO_AI) }
+  async cancelDownload() {}
+  async activate() { throw this.unavailable(NO_AI) }
+  async remove() {}
+  async getPrefs() { return { mode: 'auto', autoUpdate: false } }
+  async setPrefs() {}
+  async deviceInfo() { return { ramGB: 0, freeDiskGB: 0, iosVersion: '', model: 'web' } }
 }
 
+export const OssAI = registerPlugin('OssAI', { web: () => new OssAIWeb() })
 export default OssAI

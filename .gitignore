@@ -12,3 +12,6 @@ xcuserdata/
 .DS_Store
 *.log
 .vite/
+
+# llama.cpp framework, downloaded at build time by oss/ai-plugin/scripts/fetch-llama.sh
+oss/ai-plugin/ios/Frameworks/

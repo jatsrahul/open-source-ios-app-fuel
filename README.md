@@ -65,7 +65,7 @@ oss/build-ipa.sh      # macOS: unsigned .ipa in oss/dist/fuel-<version>.ipa
 ```
 
 `oss/build-ipa.sh` installs, builds the web app, applies the iOS settings
-(`scripts/patch-ios.mjs`: bundle id `io.github.jatsrahul.oss.fuel`, URL scheme `ossfuel`, iOS 15.5,
+(`scripts/patch-ios.mjs`: bundle id `io.github.jatsrahul.oss.fuel`, URL scheme `ossfuel`, iOS 16.4,
 camera and photo descriptions, icon), runs `cap sync ios` and archives the App target without
 signing. It writes `IPA`, `VERSION` and `SLUG` to `$GITHUB_ENV` for the store's build workflow.
 This repository has no workflows of its own.
