@@ -1,6 +1,6 @@
 {
   "name": "fuel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Fuel: a free, chat-first daily tracker for food, water, sleep, workouts and anything else. Data stays on your iPhone.",
   "license": "MIT",

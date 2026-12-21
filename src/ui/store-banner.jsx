@@ -24,8 +24,7 @@ export function StoreUpdateBanner({ hidden }) {
       <div style={{ fontWeight: 700 }}>Update available: {update.version}</div>
       <div class="foot" style={{ marginTop: '2px' }}>Installing it keeps all your data on this phone.</div>
       <div class="row wrap" style={{ marginTop: '10px', gap: '8px' }}>
-        <button class="btn primary small" onClick={() => openUrl(update.links.sidestore)}>Update</button>
-        {update.links.livecontainer && <button class="btn small" onClick={() => openUrl(update.links.livecontainer)}>LiveContainer</button>}
+        <button class="btn primary small" onClick={() => openUrl(update.links.livecontainer || update.links.page)}>Update</button>
         <button class="btn ghost small" onClick={later}>Later</button>
       </div>
     </div>
